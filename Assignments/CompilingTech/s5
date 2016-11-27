@@ -1,0 +1,4 @@
+--missing right parenthesis
+int a=3+4, b=-2;
+string t=3;
+print(23);

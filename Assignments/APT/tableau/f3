@@ -1,0 +1,11 @@
+a b c
+~a b c
+~a ~b c
+~a ~b ~c
+~b a c
+~c a b
+~a ~c b
+~b ~c a
+a ~a
+b ~b
+c ~c

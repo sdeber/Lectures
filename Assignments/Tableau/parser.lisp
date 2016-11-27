@@ -1,0 +1,20 @@
+(defun parse (stream)
+  (do ((symbol (read-char stream nil nil)
+	       (read-char stream nil nil))
+       (lst '())
+       (tmp '()))
+      ((null symbol) (if (null tmp)
+			 lst
+			 (append lst (list tmp))))
+    (cond
+      ((char= symbol #\space) nil)
+      ((char= symbol #\newline)
+       (if (not (null tmp))
+	   (progn (setf lst (append lst (list tmp)))
+		  (setf tmp '()))))
+      ((alpha-char-p symbol)
+       (setf tmp (append tmp (list (char-int symbol)))))
+      ((char= symbol #\~)
+       (setf tmp (append tmp (list (- (char-int (read-char stream)))))))
+      (t "error"))))
+

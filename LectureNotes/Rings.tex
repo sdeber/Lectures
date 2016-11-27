@@ -1,0 +1,232 @@
+\documentclass[oneside,english]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[latin9]{inputenc}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{stmaryrd}
+\onehalfspacing
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\newtheorem{thm}{Theorem}[section]
+\theoremstyle{plain}
+
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{corollary}[thm]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+
+
+\theoremstyle{remark}
+\newtheorem*{eg}{Example}
+\newtheorem*{remark}{Remark}
+
+\makeatother
+
+\usepackage{babel}
+\begin{document}
+\begin{section}{Introduction}
+\begin{defn}
+A non-empty set $R$ on which the binary operations +, - are defined is a ring if \begin{enumerate}
+\item under +, $R$ is an abelian group.
+\item under -, $R$ is closed and associative.
+\item In $R$, $\cdot$ is distributive over +. \begin{enumerate}
+\item $r_1(r_2 + r_3) = r_1r_2 + r_1r_3$
+\item $(r_2 + r_3)r_1 = r_2r_1 + r_3r_1$ for all $r_1, r_2, r_3 \in R$
+\end{enumerate}
+\end{enumerate}
+\end{defn}
+Since $R$ is abelian under +, every subgroup of $R$ under + is normal.
+
+\begin{defn}
+To show a subset of $R$ is a subring:
+\begin{enumerate}
+\item Prove it is a subgroup of $R$ under +.
+\item Prove it is closed under $\cdot$.
+\item Distributivity and associativity derived from $R$
+\end{enumerate}
+\end{defn}
+\end{section}
+\begin{section}{Homomorphism on Rings}
+To show $\phi : R$ $\rightarrow$ $\overline{R}$ is a homomorphism, we need the following conditions:
+\begin{enumerate}
+\item $\phi (r_1 + r_2) = (\phi(r_1) + \phi(r_2)$
+\item $\phi (r_1r_2) = \phi(r_1)\phi(r_2)$
+\end{enumerate}
+
+\begin{thm}
+$R$ is a ring and $H$ is a subring of $R$, then $\delta$ : $R$ $\rightarrow$ $\frac{R}{H}$ is a natural homomorphism with Ker{$H$}, where $\delta$ : $r$ $\rightarrow$ $H+r$.
+\end{thm}
+\begin{proof}
+Let $r_1$, $r_2$ $\in R$, $\delta (r_1 + r_2) = H + (r_1 + r_2)$. But $H \trianglelefteqslant R$ $\Rightarrow$ $H + (r_1 + r_2)$ = $H + r_1 + H +r_2)$ = $\delta(r_1) + \delta(r_2)$. Therefore, $\delta(r_1r_2) = H + r_1r_2$.
+\end{proof}
+\end{section}
+
+\begin{section}{Fields}
+\begin{defn}
+A divisor of zero in a ring $R$ is an element $a \in R$ such that $\exists b \neq 0$, $b \in R$ and $ab = 0$.
+\end{defn}
+
+\begin{defn}
+An integral domain $D$ is a commutative ring with no divisors of zero.
+\end{defn}
+An example of commutative rings is $\mathbb{Z}$ and $D$ need not have 1.
+
+\begin{defn}
+A division ring (skew-field) is a ring in which every element has a inverse under multiplication.
+\end{defn}
+
+\begin{defn}
+A field is a double abelian group.
+\end{defn}
+
+\begin{lem}
+If $a, b \in R$ where $R$ is a ring, then we have:
+\begin{enumerate}
+\item $a \cdot 0 = 0 \cdot a = 0$
+\item $a(-b) = (-a)b = -(ab)$
+\end{enumerate} 
+\end{lem}
+\begin{proof}
+$a \cdot 0 + a \cdot 0 = a (0 + 0) = a \cdot 0$ $\Rightarrow$ $a \cdot 0$ is the identity for $a \cdot 0$. Since identity element is unique in a group, $a \cdot 0 = 0$. Similarly, $0 \cdot a = 0$.
+
+We know $-(ab) + ab = 0$, therefore $ab + (-a)b = (a + (-a))b = 0b = 0$, which implies $(-a)b$ is the inverse of $ab$. Because of uniqueness of the inverse elements, we have $(-a)b = -(ab)$. Similarly, $a(-b) = -(ab) = (-a)b$. 
+\end{proof}
+
+\begin{lem}
+If $R$ has 1 and $a \in R$, then we have 
+\begin{enumerate}
+\item $(-a)(-b) = ab$
+\item $(-1)a = -a$
+\item $(-1)(-1) = 1$
+\end{enumerate}
+\end{lem}
+\begin{proof}
+We know $-(ab)+(ab) = 0$, then $(-a)(-b) + -(ab)$ = $(-a)(-b) + (-a)b$ = $(-a)(-b + b$ = $(-a)\cdot 0$ = $0$. Hence $(-a)(-b) = ab$.
+
+$(-1)a = -(1\cdot a) = -a$.
+
+$(-1)(-1) = 1 \cdot 1 = 1$.
+\end{proof}
+
+\begin{thm}
+Let $x$ be an element in a commutative ring $R$ with 1, if $x^{-1}$ exists, then it is not a divisor of zero.
+\end{thm}
+
+Example: Divisors of zero in a ring.
+
+Let $M_2(\mathbb{Q})$ be the set of $2x2$ matrices with entries in $\mathbb{Q}$, then
+
+\end{section}
+
+\begin{section}{Homomorphism}
+\begin{thm}
+A ring homomorphism $\phi$:$R \rightarrow \overline{R}$, where $R, \overline{R}$ are rings, is a mapping that preserves the ring structure such that for all $r_1, r_2 \in R$, 
+\begin{enumerate}
+\item $\phi(r_1 + r_2) = \phi(r_1) + \phi(r_2)$.
+\item $\phi(r_1 r_2) = \phi(r_1)\phi(r_2)$.
+\end{enumerate}
+\end{thm}
+
+\begin{lem}
+$\phi(0) = \phi(\overline{0})$ and $\phi(-x) = -\phi(x)$.
+\end{lem}
+\begin{proof}
+Let $x \in R$, then $\phi(r) + \phi(0)$ = $\phi(r+0)$ = $\phi(r)$ $\forall r \in R$, therefore $\phi(0) = \overline{0} \in \overline{R}$.
+
+$\phi(x) + \phi(-x)$ = $\phi(-x) + \phi(x)$ = $\phi(x -x)$ = $\phi(0) = \overline{0}$. Since the inverse of an element in a group is unique, $\phi(-x) = -\phi(x)$.
+\end{proof}
+
+\begin{defn}
+Let $\phi$:$R \rightarrow \overline{R}$ be a homomorphism, the kernal $Ker\phi$ is hte set $\{ r \in R: \phi(r) = \overline{0}\}$.
+\end{defn}
+
+\begin{thm}
+Let $\phi:R \rightarrow \overline{R}$ be a homomorphism, $K = Ker\phi$, then 
+\begin{enumerate}
+\item $K$ is a normal subgroup of $R$ under $+$.
+\item Let $r \in R$, $k \in K$, then $rk, kr \in K$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Let $k_1, k_2 \in K$. $\phi(k_1) + \phi(k_2)$ = $\overline{0} + \overline{0}$ = $\phi(k_1 + k_2)$, then $k_1 + k_2 \in K$.
+
+$k \in K \subseteq R$ $\Rightarrow$ $-k \in R$, therefore $\phi(-k) = -\phi(k) = - \overline{0} = \overline{0}$, then $-k \in K$. Hence $K$ is a subgroup under +.
+
+Let $r \in R$, $k \in K$. $\phi(rk) = \phi(r)\phi(k) = \phi(r)\cdot \overline{0} = \overline{0}$. Similarly $\phi(kr) = \overline{0}$.
+\end{proof}
+
+\begin{defn}
+A ideal $U$ of a ring $R$ is 
+\begin{enumerate}
+\item an abelian subgroup of $R$ under +
+\item for all $r \in R$ and $u \in U$, $ru, ur \in U$.
+\end{enumerate}
+\end{defn}
+
+$ideal<x>$ = $\{nx + rx + r_1x : n \in \mathbb{N} \}$
+
+\begin{lem}
+Every ring has at least two ideals : $\{0\}$ and itself.
+\end{lem}
+
+\begin{lem}
+Let $R$ be a commutative ring, $a \in R$, then $Ra$ is an ideal.
+\end{lem}
+
+\begin{proof}
+Let $r_1, r_2 \in R$, then for $r_1a, r_2a \in Ra$, we have $r_1a + r_2a = (r_1 + r_2)a$. Since $r_1 + r_2 \in R$, $(r_1+r_2)a \in Ra$. Let $r \in R$, then $-r \in R$. Let $ra, -ra \in Ra$, then $-ra + ra$ = $(-r + r)a = 0a = 0$.
+
+Let $r_1, r_2 \in R$, then $r_1 a \in Ra$, $r \cdot (r_1 a) = (r r_1) \cdot a \in Ra$. Hence $(r_1a)\cdot r = (r_1r)a \in Ra$. Therefore, $Ra$ is an ideal.
+\end{proof}
+
+\begin{lem}
+$U$ is an ideal of $R$ any of the following is true
+\begin{enumerate}
+\item $-r + U + r \subseteq U$
+\item $-r + U + r = U$
+\item $r + U = U + r$
+\item $(U+a) + (U + b) = U + (a+b)$
+\item $U$ is the kernel of some homomorphism of $\phi:R \rightarrow \overline{R}$ 
+\end{enumerate}
+\end{lem}
+
+\begin{defn}
+$\frac{R}{U}$ = $\{ U + r : r \in R$ where $U$ is an ideal of $R$ $\}$.
+\end{defn}
+
+\begin{thm}
+$\frac{R}{U}$ is a ring under + and $\cdot$.
+\end{thm}
+\begin{proof}
+We first show that operators are well defined.
+
+Let $U+r_1 = U + r_1'$, $U + r_2 = U + r_2'$ where $r_1 \neq r_1'$ and $r_2 \neq r_2'$. $U + r_1 = U + r_1'$ implies $\exists u_1, u_1' \in U$ such that $u_1 + r_1 = u_1' + r_1'$. Then $r_1 = -u_1 + u_1' + r_1'$, hence $r_1 \in U+r_1'$ for $(-u_1 + u_1' \in U)$. Similarly, $r_2 \in U+r_2'$.
+
+$(U+r_1) + (U + r_2) = (U + u_3 + r_1') + (U + u_4 + r_2')$ where $u_3 = -u_1 + u_1'$, $u_4 = -u_2 + u_2'$. $u_3, u_4 \in U$ implies $U + u_3 = U = U + u_4$. Therefore, $(U + u_3 + r_1') + (U + u_4 + r_2')$ = $(U + r_1') + (U + r_2')$, hence + is uniquely valued. Now $(U+r_1)(U+r_2)$ = $(U + u_3 + r_1')(U + u_4 + r_2')$ = $(U + r_1')(U + r_2')$, therefore $\cdot$ is uniquely valued.
+
+We show the set is an abelian group under +.
+
+Let $r_1, r_2 \in R$, then $(U+r_1) + (U + r_2) = U + (r_1 + r_2)$ implies $U + (r_1 + r_2) \in \frac{R}{U}$. $\{(U + r_1) + (U + r_2) \} + (U + r_3)$ = $(U + r_1 + r_2) + (U + r_3)$ = $U + r_1 + r_2 + r_3$. And $(U + r_1) + \{(U + r_2) + (U + r_3)\}$ = $U +r_1 + (U + r_2 + r_3)$ = $U + r_1 + r_2 + r_3$.
+
+Identity.
+
+$(U +0) + (U + r)$ = $U + 0 + r$ = $U + r$.
+
+Inverse.
+
+Let $r \in R$, then $-r \in R$, $U + (-r) \in \frac{R}{U}$. Since $(U +r) + (U + (-r))$ = $U + r - r$ = $ U + 0$.
+
+Now, consider the operator $\cdot$, we need to show the properties of closure, associativity and distributivity.
+
+$(U + r_1) \cdot (U + r_2) = U \cdot U + Ur_2 + r_1U + r_1r_2$. Since $U$ is an ideal, $U\cdot U$ = $Ur_2$ = $r_1U$ = $U$ = $U + r_1r_2 \in \frac{R}{U}$.
+
+
+\end{proof}
+\end{section}
+\end{document}

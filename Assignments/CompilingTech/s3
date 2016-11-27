@@ -1,0 +1,7 @@
+--starting value is greater than terminating value in a for loop
+int a=5;
+int b=3;
+for a to b
+{
+println -3/a*b/0;
+}

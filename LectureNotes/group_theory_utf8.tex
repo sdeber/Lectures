@@ -1,0 +1,356 @@
+\documentclass[oneside,english]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[latin9]{inputenc}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{stmaryrd}
+\onehalfspacing
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\newtheorem{thm}{Theorem}[section]
+\theoremstyle{plain}
+
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{corollary}[thm]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+
+
+\theoremstyle{remark}
+\newtheorem*{eg}{Example}
+\newtheorem*{remark}{Remark}
+
+\makeatother
+
+\usepackage{babel}
+\begin{document}
+\begin{section}{Group Fundamentals}
+\begin{defn}
+A non-empty set of elements $G$ is said to form a group if there exists a binary operator, called the product denoted by $\cdot$, defined in $G$ with the following properties:
+\begin{enumerate}
+\item $a \cdot b \in G$ for all $a,b \in G$.
+\item If $a,b,c \in G$, then $a \cdot (b \cdot c) = (a \cdot b) \cdot c$.
+\item There exists an element $e$ in $G$ such that for all $a \in G$, $a \cdot e = e \cdot a = a$.
+\item For every $a \in G$, there exists $a^{-1} \in G$ such that $a \cdot a^{-1} = e$
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+A group $G$ is said to be abelian (commutative) if for all $a,b \in G$ $a \cdot b = b \cdot a$.
+\end{defn}
+
+\begin{defn}
+Let $G$ be a group, then the order of $G$, denoted by $O(G)$ is the number of elements $G$ contains.
+\end{defn}
+
+Now, we discuss several properties of groups.
+
+\begin{thm}
+Let $G$ be a group. Then
+\begin{enumerate}
+\item The identiry element of $G$ is unique.
+\item The inverse element of an element of $G$ is unique.
+\item For all $a \in G$, $(a^{-1})^{-1} = a$.
+\item For all $a,b \in G$, $(ab)^{-1} = b^{-1}a^{-1}$
+\end{enumerate}
+\end{thm}
+\begin{proof}
+1), say $e,e'$ are both identitiy elements of $G$. Then for all $a \in G$, we have $ae = ea = ae' = e'a = a$. Take $a = e$, $e \cdot e = e \cdot e' = e =e'$.
+
+2), Let $a \in G$, then there exists $a^{-1} \in G$ with $a \cdot a^{-1} = e$. Say there exists $a_1^{-1}$ such that $a \cdot a_1^{-1} = e$, then $a^{-1} =  a^{1-} \cdot e = a^{-1} \cdot a \cdot a_1^{-1} = e \cdot a_1^{-1} = a_1^{-1}$.
+
+3), $(a^{-1})^{-1} = (a^{-1})^{-1} \cdot a^{-1} \cdot a = e \cdot a = a$.
+
+4), $b^{-1}a^{-1} = b^{-1}a^{-1} \cdot ab \cdot (ab)^{-1} = b^{-1} \cdot e \cdot b \cdot (ab)^{-1} = (ab)^{-1}$.
+\end{proof}
+
+\begin{thm}
+Let $G$ be a group, $a,x,b \in G$. Then the equation $ax = y$ has a unique solution in $G$.
+\end{thm}
+\begin{proof}
+Since $G$ is a group and $a$ is in $G$, there exists $a^{-1}$ such that $a \dot a^{-1} = e$. Hence $a^{-1}b \in G$. Let $x = a^{-1}y$, then $ax = a \cdot (a^{-1}b) = b$. Therefore, the equation has a solution.
+
+Now we show the solution is unique. Say $x'$ is another solution to the equation, then $ax' =b$ implies that $ a^{-1} \cdot a \cdot x' = a^{-1} \cdot b$, thus $x' = a^{-1}b = x$.
+
+Similarly, $x \cdot b = y$ also has a solution.
+\end{proof}
+
+\begin{lem}
+Cancellation law holds in a group $G$.
+\end{lem}
+\begin{proof}
+Let $G$ be a group, $x,y,z \in G$ and $x \cdot z = y \cdot z$ where $z$ is not a zero element. Let $k = xz = yz$, then $k \in G$. Hence the equations $xz=k$ and $yz = k$ both have unique solutions. Therefore $x = y$.
+\end{proof}
+
+\begin{defn}
+A subset $H$ of a group $G$ is said to be a subgroup of $G$, denoted by $H \leq G$, if under the binary operator of $G$, H forms a group.
+\end{defn}
+
+\begin{thm}
+Let $H$ be a subgroup of a group $G$, then $H$ and $G$ have the same identity element.
+\end{thm}
+\begin{proof}
+Let $x$ be a non-zero element of $H$, $e_1$ the identity element of $H$ and $e$ the identity of $G$. Clearly, $e_1, x \in G$. Consider the equation $x \cdot y = x$ in $G$, it has a unique solution, thus $e = e_1$.
+\end{proof}
+
+\begin{lem}
+A subset $H$ of a group $G$ is a subgroup of $G$ if and only if 
+\begin{enumerate}
+\item For all $a,b \in H$, $a \cdot b \in H$.
+\item For all $a \in H$, the inverse $a^{-1} \in H$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+($\Rightarrow$). Say $H$ is a subgroup of $G$, then by the definition of groups, we have for all $a,b \in H$, $a \cdot b \in H$ and $a^{-1} \in H$.
+
+Conversely, say 1) and 2) hold. Let $a, b, c \in H \subseteq G$, since $G$ is a group, $(a \cdot b) \cdot c = a \cdot (b \cdot c)$. In addition, $a \in H$ implies $a^{-1} \in H$, thus $e = a \cdot a^{-1} \in H$. Therefore $H$ is a group.
+\end{proof}
+\begin{lem}
+If $H$ is a finite subset of a group $G$ and $H$ is closed under the binary operation defined on $G$, then $H$ is a subgroup of $G$.
+\end{lem}
+\begin{proof}
+Since $H$ is closed, for $a \in H$ we have $a^2$, $a^3$, $\ldots$, $a^r$, $\ldots$, $a^s$, $\ldots$ $\in H$ where $0 < r < s$. But $H$ is finite, therefore there exists $m,n \in \mathbb{N}$ such that $a^m = a^n$ with $m > n >0$. By cancellation rule in $G$, $a^{m-n} = e = a^m \cdot a ^{-n} \in H$. Since $m - n -1 \geq 0$, $a^{m-n-1} \in H$, $a^{m-n-1} = a^{m-n} \cdot a^{-1} = e \cdot a^{-1} = a^{-1} \in H$. 
+
+Therefore $H$ is closed and the inverse of an element of $H$ is still in $H$, hence $H$ is a subgroup of $G$.
+\end{proof}
+
+\begin{defn}
+Let $H$ be a subgroup of a group $G$, $a \in G$. Then the set $Ha = \{ha \; | \; h \in H\}$ is called a right coset of $H$ in $G$ and the set $aH = \{ah \; | \; h \in H\}$ is called a left coset of $H$ in $G$.
+\end{defn}
+
+\begin{lem}
+Let $H$ be a subgroup of a group $G$, then there exists a one-to-one mapping between any two cosets of $H$ in $G$.
+\end{lem}
+\begin{proof}
+Let $g_1, g_2 \in G$ and $Hg_1$, $Hg_2$ be cosets of $H$. We define a mapping $f:Hg_1 \to Hg_2$ such that $f(h \cdot g_1) = hg_2$ where $h \in H$. Since $h,g_2 \in G$, $h \cdot g_2$ is unique for any given $h$. Thus the mapping is well-defined. So for any element $g_1' = h'g_1 \in Hg_1$, there exists a unique $g_2' = h'g_2 \in Hg_2$ such that $f(h'g_1)= h'g_2$. 
+
+Now, we show $f$ is one-to-one. By contradiction, assume tht $f$ is many-to-one. There exists $h_1,h_2 \in H$ such that $f(h_1g_1) = h_1g_2 = f(h_2g_1)$ where $h_1 \neq h_2$. By the construction of $f$, we have $h_1 = h_2$, contradiction. Therefore, $f$ is one-to-one. In addition, $f$ is obviously onto, thus $f$ is bijective.
+\end{proof}
+
+\begin{lem}
+Let $H$ be a subgroup of the group $G$, $a,b \in G$. We define $a ~ b$ iff $a \in Hb$. Then $~$ is an equivalence relation.
+\end{lem}
+\begin{proof}
+Let $a \in G$, then $a \in Ha$ since $a = e \cdot a$, thus $a ~ a$. Hence $~$ is reflexive. Now, say $a, b \in G$ and $a ~ b$. Then $a \in Hb$, thus there exists $h \in H$ such that $a = hb$. So $b = h^{-1}a$, thus $b \in Ha$. Hence $~$ is symmetric. Lastly, say $a~b$ and $b~c$, then there exist $h_1, h_2 \in H$ such that $a = h_1b$ and $b = h_2 c$. Thus $a = (h_1h_2)c$, hence $a \in Hc$. Therefore $a ~ c$. $~$ is transitive.
+\end{proof}
+\begin{corollary}
+[a] = Ha.
+\end{corollary}
+
+\begin{lem}
+Let $G$ be a group and $H \leq G$. Then if $g_1, g_2 \in G$, then we have either $Hg_1 = Hg_2$ or $Hg_1 \cap Hg_2 = \phi$.
+\end{lem}
+\begin{proof}
+We can use two methods to prove it. The first one is quite simple, since $Hg_1$ and $Hg_2$ are equivalence classes, they are either identical or disjoint.
+
+Now, we give the second method.
+
+say $x \in Hg_1 \cap Hg_2$, then there exist $h_1, h_2 \in H$ such that $x = h_1g_1 = h_2g_2$.Thus $g_1 = h_1^{-1}h_2g_2$ which implies that $g_1 \in Hg_2$. Then for any $h \in H$, $hg_1 = h \cdot h_1^{-1}h_2g_2 \in Hg_2$. Hence $Hg_1 \subseteq Hg_2$. Similarly $Hg_2 \subseteq Hg_1$. Therefore $Hg_1 = Hg_2$.
+\end{proof}
+
+\begin{thm}
+If $G$ is a finite group and $H \leq G$, then the number of elements of a coset $|Hg| = O(H)$.
+\end{thm}
+\begin{proof}
+Let $\phi:H \to Hg$ such that $\phi(h) = hg$ where $h \in H$. $\phi$ is clearly well defined and one-to-one. Now, we have show that it is onto. Say $x \in G$ and $xg \in Hg$, then $x \in H$. Therefore $\phi(x) = xg$. Thus $\phi$ is onto. So it is bijective. Thus $O(H) = |H| = |Hg|$.
+\end{proof}
+\begin{thm}
+Let $G$ be a finite group and $H \leq G$, then $O(H) | O(G)$.
+\end{thm}
+\begin{proof}
+If $H= G$, then the proof is done.
+
+If $H < G$, then there exists $g_1 \in G$ such that $g_1 \notin H$. Then $Hg_1$ is a coset of $H$, thus $O(H) = |Hg_1|$. Since $G$ is finite, $H$ is also fintie. Say there are $k$ elements in $H$, then there are $k+1$ equivalence classes partitioning $G$. Hence $G = Hg_1 \sqcup Hg_2 \sqcup \cdots \sqcup Hg_k \sqcup H$. Hence $|Hg_1| + |Hg_2| + \cdots |Hg_k| + |H| = O(G)$. But $O(H) = |Hg_1| = |Hg_2| = \cdots |Hg_k|$. Therefore $O(H) | O(G)$.
+\end{proof}
+
+\begin{defn}
+The order of an element in $G$ is the least positive integer $m$ such that $g^m = e$.
+\end{defn}
+\begin{thm}
+If $G$ is a finite group and $g \in G$ then $O(g)|O(G)$.
+\end{thm}
+\begin{proof}
+Say $g \in G$ and $O(g) = m$. Let $H = \{e,g,g^2,\cdots,g^{m-1}\}_{g^m=e}$. We first show that $H \leq G$. Say $g^i,g^k \in H$, then $g^i \cdot g^k = g^{i+k} = g^{(i+k) mod m}$. Since $(i+k) mod m \in \{0,1,2,\cdots,m-1\}$, we have $g^i \cdot g^k \in H$. Since $G$ is finite, $H$ is also finite. Hence $H \leq G$ and $O(H) = O(g)$. Therefore $O(g)|O(G)$.
+\end{proof}
+
+\begin{corollary}
+If $G$ is a finite group and $a \in G$, then $a^{O(G)} = e$.
+\end{corollary}
+\begin{proof}
+$a \in G$ implies that $O(a)|O(G)$, thus there exists $k \in \mathbb{Z}$ such that $O(G) = k \cdot O(a)$. Hence $a^{O(a)} = a^{k\cdot O(a)} = (a^{O(a)})^k = e^k =e$.
+\end{proof}
+
+\begin{corollary}
+If $G$ is a finite group whose order is a prime number $r$, then $G$ is a cyclic group.
+\end{corollary}
+\begin{proof}
+Let $H \leq G$. By Largrange theorem, $O(H) | O(G)$. Since $O(G) = p$ is prime, $O(H)$ is 1 or $p$. If $O(H) =1$, then $H = \{e\}$. If $O(H) = p$, then $H=G$. This is true for any subgroup of $G$. Let $g \in G$ and $g \neq e$, then $H_1 = <g>$. Hence $H_1 \leq G$, thus $H_1 = G$. Therefore $G$ is cyclic.
+\end{proof}
+
+\begin{defn}
+Let $N$ be a subgroup of a (finite) group $G$, then $N$ is said to be normal if for all $g \in G$ $g^{-1}Ng \subseteq N$.
+\end{defn}
+
+\begin{lem}
+$N \trianglelefteqslant G$ if and only if for all $g \in G$ $g^{-1}Ng = N$.
+\end{lem}
+\begin{proof}
+($\Rightarrow$). Say $N \trianglelefteqslant G$, then for all $g \in G$ $g^{-1}Ng \subseteq N$. Say $a \in N$, then $e^{-1}ae = a \in N$. By definition, $e^{-1}ae \in g^{-1}Ng$. Therefore $a \in g^{-1}Ng$, thus $N \subseteq g^{-1}Ng$. Hence $N = g^{-1}Ng$.
+
+($\Leftarrow$). Say $N = g^{-1}Ng$, then  $g^{-1}Ng \subseteq N$, thus $N \trianglelefteqslant G$.
+\end{proof}
+
+\begin{lem}
+$N  \trianglelefteqslant G$ if and only if every left coset is a right coset.
+\end{lem}
+\begin{proof}
+($\Rightarrow$). Say $N  \trianglelefteqslant G$, then for all $g \in G$ $g^{-1}Ng$. Let $x \in Ng$, then there exists $n \in N$ such that $x =ng$. Since $n \in N$, there exists $n_1 \in N$ such that $n = (g^{-1})^{-1}n_1 g^{-1}$. $x = ng = (g^{-1})^{-1}n_1g^{-1}g = g^{n_1e}=g^{n_1}$. Thus $x \in gN$, hence $Ng \subseteq gN$. Similarly $gN \subseteq Ng$. Therefore $gN = Ng$.
+
+($\Leftarrow$). Say $Ng = gN$ for all $g \in G$. Say $x \in g^{-1}Ng$, then there exists $n \in N$ such that $x = g^{-1}Ng$. $ng \in Ng = gN$, then there exists $n_1 \in N$ such that $ng = gn_1$. $x = g^{-1}ng = g^{-1}gn_1 = en_1 = n_1 \in N$. Thus $g^{-1}Ng \subseteq N$, hence $N  \trianglelefteqslant G$.
+\end{proof}
+
+\begin{remark}
+Ideally, in the second part of the above proof, we should assume that $Ng_1 = g_2N$ and $g_1$ may or may not be equal to $g_2$. But it simple that if $Ng_1 = g_2N$, then $g_1N = g_2N$.
+\end{remark}
+
+\begin{lem}
+$N  \trianglelefteqslant G$ if and only if $NaNb=Nab$ for all $a,b \in G$.
+\end{lem}
+\begin{proof}
+($\Rightarrow$). Say $N \trianglelefteqslant G$, let $x \in NaNb$. Then there exist $n_1, n_2 \in N$ such that $x = n_1a \cdot n_2b$. Since $N \trianglelefteqslant G$, $a^{-1}Na = N$. Thus there exists $n_3 \in N$ such that $n_2 = a^{-1}n_3a$. Then $x = (n_1n_3) \cdot (ab)$, since $n_1n_2 \in N$, we have $x \in Nab$. Therefore $NaNb \subseteq Nab$.
+
+Now, let $y \in Nab$, then there exists $n \in N$ such that $y = nab$. Since $n \in N$, there exists $n_1 \in N$ such that $n = an_1a^{-1}$. Thus $y = nab = an_1a^{-1}ab = ea \cdot n_1b$, hence $y \in NaNb$ which implies $Nab \subseteq NaNb$. Therefore $Nab = NaNb$.
+
+($\Leftarrow$). Say $NaNb=Nab$ for all $a,b \in G$. Then $NaNa^{-1} = Naa^{-1} = N$ for all $a \in G$. Now, let $x \in (a^{-1})^{-1}Na^{-1}$, then there exists $n_1 \in N$ such that $x = an_1a^{-1}$. Take $n \in N$, $nx = nan_1a^{-1}$. Thus there exists $n_3 \in N$ such that $nx = n_3aa^{-1} = n_3 e = n_3$. We have $x = n^{-1}n_3$. Therefore $x in N$, hence for all $a \in G$, $(a^{-1})^{-1}Na^{-1} \subseteq N$.
+\end{proof}
+\begin{defn}
+A mapping $\phi : G \to \overline{G}$, where $G,\overline{G}$ are groups, is a homomorphsim if for all $g_1,g_2 \in G$, then $\phi(g_1g_2)=\phi(g_1)\phi(g_2)$.
+\end{defn}
+
+\begin{defn}
+A homomorphism $\delta : G \to \frac{G}{N}$ which is defined by $\delta(g) \to Ng$.
+\end{defn}
+
+\begin{lem}
+$N  \trianglelefteqslant G$ where $G$ is a group, then $\delta : G \to \frac{G}{N}$ defined by $\delta : g \to Ng$ is a homomorphism.
+\end{lem}
+\begin{proof}
+We first show that $\phi$ is well defined. $\phi$ maps $g$ to a coset containing $g$ becuase $e \in N$, $eg = g \in N$. The coset $Ng$ is uniquely determined because cosets are either identical or disjoint. So $\phi$ is well defined.
+
+ Now, let $a,b \in G$. $\delta(ab) = Nab$. Since $N  \trianglelefteqslant G$, $Nab = NaNb$. Thus $\delta(a) \cdot \delta(b) = NaNb = Nab = \delta(ab)$. Therefore $\delta$ is a homomorphism. 
+\end{proof}
+
+\begin{lem}
+Let $\phi : G \to \overline{G}$ be a homomorphism on $G$, then $\phi(e) = \overline{e}$ and $\phi(x^{-1}) = (\phi(x))^{-1}$.
+\end{lem}
+\begin{proof}
+Let $x \in G$, $\phi(x), \phi(e) \in G$ implies $\phi(x)\phi(e) = \phi(xe) = \phi(x)$. Thus $\phi(e)= \overline{e}$.
+
+$\overline{e} = \phi(x) \cdot \phi(x)^{-1}$ and $\phi(x^{-1}) = \phi(ex^{-1}) = \phi(e) \cdot \phi(x^{-1}) = \phi(x)^{-1} \cdot \phi(x) \cdot \phi(x^{-1}) = \phi(x)^{-1} \cdot \overline{e} = \phi(x)^{-1}$.
+\end{proof}
+
+\begin{defn}
+Let $\phi : G \to \overline{G}$ be a homomorphism, the kernel of $\phi$ is the set $\{g \; | \; \phi(g) = \overline{e}\}$.
+\end{defn}
+
+\begin{lem}
+The kernel of $\phi$ is subgroup of $G$.
+\end{lem}
+\begin{proof}
+Let $x,y \in ker\phi$, then $\phi(x) = \overline{e} = \phi(y)$. $\phi(x)\phi(y) = \overline{e} = \phi(xy)$, thus $xy \in ker\phi$. Let $x \in ker\phi$. Since $x \in G$, $x^{-1} \in G$. $\phi(x) = \overline{e} = \overline{e}^{-1} = (\phi(x))^{-1}$. Therefore $\phi(x^{-1}) = \overline{e}$, hence $x^{-1} \in ker\phi$.
+\end{proof}
+
+\begin{lem}
+Let $\phi : G \to \overline{G}$ be a homomorphism defined on $G$, then $ker\phi \trianglelefteqslant G$.
+\end{lem}
+\begin{proof}
+Let $x \in g^{-1}kg$ where $g \in G$, then there exists $k_1 \in K$ such that $x = g^{-1}k_1g$. $\phi(g^{-1}k_1g) = \phi(g^{-1})\phi(k_1)\phi(g) = \phi(g^{-1}\phi(g) = \phi(e) = \overline{e}$. Therefore $x \in K$, hence $K \trianglelefteqslant G$.
+\end{proof}
+
+\begin{thm}
+Let $\phi : G \to \overline{G}$ be a homomorphism. $\phi$ is one-to-one if and only if $ker\phi = \{e\}$.
+\end{thm}
+\begin{proof}
+($\Rightarrow$). Let $\phi$ be one-to-one and $k_1 \in ker\phi$. Then $\phi(k_1) = \overline{e} = \phi(e)$. Since $\phi$ is one-to-one, $k_1 = e$. Thus $ker\phi \subseteq \{e\}$. Conversely, let $x \in \{e\}$, then $x = e$. Thus $\phi(x) = \overline{e}$. Therefore $x \in ker\phi$, hence $\{e\} \subseteq ker\phi$. Therefore $ker\phi = \{e\}$.
+
+($\Leftarrow$). Let $ker\phi = \{e\}$, $g_1,g_2 \in G$ and $\phi(g_1) = \phi(g_2)$. Then $(\phi(g_1))^{-1}\phi(g_1) = (\phi(g_1))^{-1}\phi(g_2)$. $\overline{e} = \phi(g_1^{-1})g(g_2) = \phi(g_1^{-1}g_2)$. Hence $g_1^{-1}g_2 \in ker\phi$, thus $g_1^{-1}g_2 \in \{e\}$ i.e. $g_1^{-1}g_2 = e$. Therefore $g_1 =g_2$
+\end{proof}
+
+\begin{thm}
+Let $G$, $\overline{G}$ be groups and $\phi : G \to \overline{G}$ be a homomorphism with the kernel $K$, we define the mapping $\phi^{-1} : \overline{g} \to Kg$ where $\phi : g \to \overline{g}$, then $Inv\overline{g} = Kg$.
+\end{thm}
+\begin{proof}
+Let $x \in Inv\overline{g}$, i.e. $x \in \phi^{-1}(\overline{g})$. By the definition of $\phi^{-1}$, $\phi(x) = \overline{g}$. Let $\phi(g) = \overline{g}$, then $\phi(x) = \phi(g)$ implies that $\phi(x) (\phi(g))^{-1} = \overline{e}$. Hence $\phi(xg^{-1}) = \overline{e}$, thus $x g^{-1} \in K$. There exists $k_1 \in K$ such that $xg^{-1} = k_1$. $x = k_1 g$, hence $x \in Kg$ which implies $Inv\overline{g} \subseteq Kg$.
+
+Conversely, let $y \in Kg$. There exists $k_2 \in K$ such that $y = k_2g$. $\phi(g) = \phi(k_1g) = \phi(k_1)\phi(g) = \overline{e}\phi(g) = \overline{g}$. Thus $y \in \phi^{-1}(\overline{g})$ and $Kg \subseteq Inv\overline{g}$.
+
+Therefore $Kg = Inv\overline{g}$.
+\end{proof}
+
+\begin{defn}
+$\phi : G \to \overline{G}$ is an isomorphism defined on $G$, where $G,\overline{G}$ are groups if 
+\begin{enumerate}
+\item $\phi$ is a homomorphism.
+\item $\phi$ is injective.
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+Let $G,\overline{G}$ be groups, $G$ is isomorphic to $\overline{G}$ denoted by $G \simeq \overline{G}$ if there exists a homomorphism $\phi : G \to \overline{G}$ which is bijective.
+\end{defn}
+
+\begin{thm}
+Every group is isomorphic to some groupof permutation.
+\end{thm}
+
+\begin{thm}
+Let $G,\overline{G}$ be groups, $\phi : G \to \overline{G}$ a homomorphism with the kernel $K$ and onto, then $\overline{G} = \phi(G) \simeq \frac{G}{K}$.
+\end{thm}
+\begin{proof}
+Since $K$ is the kernel of $\phi$, we have $K \trianglelefteqslant G$. Therefore, there exists a natural homomorphism $\delta : G \to \frac{G}{K}$ defined by $\delta(g) = Kg$. Now we show that $\overline{G} \simeq \frac{G}{K}$. 
+
+First, we create a homomorphism $\psi : \frac{G}{K} \to \overline{G}$ where $\psi(Kg) = \phi(g) = \overline{g}$. Let $Kg_1 = Kg_2$, then there exists $k_2 \in K$ such that $eg_1 = k_2g_2$, thus $g_1 \in Kg_2$. Now $\psi(Kg_1) = \phi(g_1) = \phi(k_2g_2) = \phi(k_2)\phi(g_2) = \overline{e} \phi(g_2) = \phi(g_2)$, $\psi(Kg_2) = \phi(g_2) = \psi(Kg_1)$. Therefore $\psi$ is uniquely valued, i.e. well defined.
+
+Now we show that $\psi$ is a homomorphism. $\psi(Kg_!Kg_2) = \psi(Kg_1g_2) = \phi(g_1g_2) = \phi(g_1)\phi(g_2) = \psi(Kg_1)\psi(Kg_2)$. So $\psi$ is a homomorphism. Next, we show tht $\psi$ is one to one. Let $z \in ker\psi$, then there exists $g \in G$ such that $z =Kg$. $\psi(z) = \psi(Kg) = \phi(g) = \overline{e} = \phi(e)$. Therefore $g \in ker\phi = K$. Thus $Kg = K$ which implies that $Kg \in \{Ke\}$, i.e. $ker\psi \subseteq \{ke\}$. Now, let $x \in \{Ke\}$, $x = K$. Thus $\psi(x) = \psi(Ke) = \phi(e) = \overline{e}$. Hence $Ke \in ker\psi$, i.e. $\{Ke\} \subseteq ker\psi$. So $ker\psi = \{Ke\}$. Therefore $\psi$ is one-to one.
+
+Lastly, we show that $\psi$ is onto. Let $\overline{g} \in \overline{G}$. Since $\phi$ is onto, there exists $g \in G$ such that $\phi(g) = \overline{g}$. So $Kg \in frac{G}{K}$. $\psi(Kg) = \phi(g) = \overline{g}$. Hence for all $\overline{g} \in \overline{G}$, there exists $g \in G$ such that $\psi(Kg) = \overline{G}$. Thus $\psi$ is onto.
+\end{proof}
+\begin{remark}
+Given the kernel of $\phi$ of $G$, 
+\begin{enumerate}
+\item $\phi(G)$ is unique.
+\item Every homomorphism $\phi$ with the kernel $K$ defined on $G$ has the same image and $\phi(G) \simeq \frac{G}{K}$.
+\item Every kernel is normal subgroup of $G$. Conversely, every normal subgroup of $G$ is the kernel of some homomorphism.
+\item There are as many as homomorphism images defind on $G$ as there are normal subgroups $N$ in $G$.
+\end{enumerate}
+\end{remark}
+\end{section}
+
+\begin{section}{Applications in Number theory}
+\begin{defn}
+$R_p$ are the set of positive integers that are less than $p$ including $1$ and relatively prime to $p$.
+\end{defn}
+\begin{thm}
+Say $p$ is a prime number, then 
+\begin{enumerate}
+\item $F_p = R_p = \{1,2,3, \cdots, p-1\}$
+\item $R_p$ is a group under the binary operation $"\times \; mod \; p"$.
+\end{enumerate}
+\end{thm}
+\begin{thm}
+$R_n$ is a group under $"\times \; mod \; n"$.
+\end{thm}
+\begin{proof}
+Since $R_n \subseteq \mathbb{Z}$, associativity follows from $\mathbb{Z}$. In addition, since $1 \in R_n$, $R_n$ also has the identity. Now we show that $R_n$ is closed. Let $a_i,a_j \in R_n$, then $1 \leq a_i,a_j \leq n-1$ and $\gcd(a_i,n)=\gcd(a_j,n) = 1$. Thus there exist $\lambda_i,N_i$ and $\lambda_j, N_j$ in $\mathbb{Z}$ such that $\lambda_i a_i+ N_i n = 1$ and $\lambda_j a_j+ N_j n = 1$. Then $a_i \times a_j = qn+r$ where $q,r \in \mathbb{Z}$ and $0 \leq r \leq n-1$. Thus $a_i \times a_j \; mod \; n = r$. If $r = 0$, then $a_i a_j = qn$. $\lambda_i\lambda_j \cdot a_ia_j = (1-\mu_in)(1-\mu_jn) = 1-n(\mu_i+\mu_j)_n^2 \cdot \mu_i\mu_j$. Therefore $\lambda_i \lambda_j \cdot a_i a_j \; mod \; n = 1$. But $\lambda_i\lambda_j \cdot a_ia_j = (1-\mu_in)(1-\mu_jn) = \lambda_i\lambda_jqn$ which implies that $  \lambda_i\lambda_jqn \; mod \; n = 0$, contradiction. If $\gcd(r,n) = \beta > 1$, then there exist $\lambda_k, \mu_k \in \mathbb{Z}$ such that $\beta = \lambda_kr + \mu_kn$. $\lambda_i\lambda_j \cdot a_ia_j = 1-n(\mu_i + \mu_j) + n^2 \mu_i\mu_j$. Thus $\lambda_i\lambda_j \cdot a_ia_j = \; mod \; n = 1$. But $\lambda_i\lambda_j \cdot a_ia_j = \lambda_i\lambda_j(qn+r)$, hence $\lambda_i\lambda_j \cdot a_ia_j \; mod \; n = \lambda_i \lambda_jr$. Since $\gcd(r,n) = \beta > 1$, we have $1 < r \leq n-1$, but $\lambda_i\lambda_j \cdot r \neq 1$ contradicting $\lambda_i\lambda_ja_ia_j \; mod \; n = 1$. So $\gcd(r,n) =1$, therefore $a_ia_j \; mod \; n = r \in R_n$.
+
+ 
+\end{proof}
+\end{section}
+\end{document}
+

@@ -1,0 +1,5 @@
+int a=10,b=23,c=2;
+double d,f=2.3;
+string s="wwe";
+println(1+b*c*(a+23-f-f-d*4)/34/b);
+println (s);

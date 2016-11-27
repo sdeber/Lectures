@@ -1,0 +1,6 @@
+Description of files on the CD
+propositional.lisp     the set of propositional provers including a parser
+predicate.lisp         the predicate prover including a parser
+f1 f2 f3 f4 f5         unsatisfiable propositional formulas 
+satisfiable            a satisfiable propositional formula
+p1 p3                  unsatisfiable predicate formulas

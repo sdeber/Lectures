@@ -1,0 +1,127 @@
+\documentclass[oneside,english]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[latin9]{inputenc}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{setspace}
+\usepackage{amsmath}
+\onehalfspacing
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\newtheorem{thm}{Theorem}[section]
+\theoremstyle{plain}
+
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{corollary}[thm]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+
+
+\theoremstyle{remark}
+\newtheorem*{eg}{Example}
+\newtheorem*{remark}{Remark}
+
+\makeatother
+
+\usepackage{babel}
+\begin{document}
+\begin{section}{Limits}
+\begin{defn}
+If $\underline{x}_0$ is a point in $\mathbb{R}^n$ and $\rho > 0$, the set of points $\underline{x}$ that satisfies $|\underline{x} - \underline{x}_0| < \rho$ will be called the $n$-ball of radius $\rho$ about $\underline{x}_0$. 
+
+The set obtained by excluding $\underline{x}_0$ from this $n$-ball is called the deleted $n$-ball of radius $\rho$ about $\underline{x}_0$. $\underline{x}$ is in this $n$-ball iff $0 < | \underline{x} - \underline{x}_0 | < \rho$
+\end{defn}
+
+\begin{defn}
+A function $f$ is said to approach a limit $L$ as $\underline{x}$ approaches to $\underline{x}_0$ if $\forall \epsilon > 0$, $\exists \delta > 0$ such that $0 < | \underline{x} - \underline{x}_0 | < \delta \Rightarrow |f(\underline{x}) - L | < \epsilon$.
+\end{defn}
+
+\begin{defn}
+A point $\underline{x}_0$ is a limit point of subset $D$ of $\mathbb{R}^n$ if every deleted $n$-ball about $\underline{x}_0$ intersects with $D$.
+\end{defn}
+
+\begin{defn}
+A point $\underline{x}_0$ in a subset of $D$ of $\mathbb{R}^n$ is a interior point of $D$ if there exists a $n$-ball about $\underline{x}_0$ which is contained entirely in $D$. Points that are neither interior points nor limit points are called isolated points.
+\end{defn}
+
+\begin{defn}
+A point $\underline{x}_0$ is boundary point of a set $D$ in $\mathbb{R}^n$ if every $n$-ball about $\underline{x}_0$ contains points in $D$ and points not in $D$. Clearly, isolated points are also boundary points.
+\end{defn}
+
+\begin{defn}
+A set $S$ is open if all its points are interior points.
+\end{defn}
+
+\begin{defn}
+We say that $\lim_{\underline{x} \to \underline{x}_0}f(x) = \infty$ if $\forall m > 0$, $\exists \delta > 0$ such that $0 \leq |\underline{x} - \underline{x}_0| \leq \delta \Rightarrow |f(x)| > m$.
+\end{defn}
+\begin{eg}
+$\lim_{(x,y) \to (0,0)}\frac{1}{\sin{xy}} = \infty$
+\end{eg}
+
+\begin{subsection}{Properties of limits}
+\begin{enumerate}
+\item Uniqueness.
+\item Let $\underline{x}_0$ be a limit point of the set of points common to the domains of $f_1$ and $f_2$ such that $\lim_{\underline{x} \to \underline{x}_0}f_1(\underline{x}) = L_1$ and $\lim_{\underline{x} \to \underline{x}_0}f_2(\underline{x}) = L_2$. Then
+\begin{enumerate}
+\item $\lim_{\underline{x} \to \underline{x}_0}(f_1+f_2)(\underline{x}) = L_1 + L_2$ and $\lim_{\underline{x} \to \underline{x}_0}(f_1-f_2)(\underline{x}) = L_1 - L_2$
+\item $\lim_{\underline{x} \to \underline{x}_0}(f_1f_2)(\underline{x}) = L_1 L_2$
+\item $\lim_{\underline{x} \to \underline{x}_0}(\frac{f_1}{f_2})(\underline{x}) = \frac{L_1}{L_2}$ provided $L_2 \neq 0$
+  \end{enumerate}
+\end{enumerate}
+\end{subsection}
+
+\begin{defn}
+A real-valued function $f$ with domain $D$ is said to be continuous at a point $\underline{x}_0$ if 
+\begin{enumerate}
+\item $\underline{x}_0$ is in $D$ such that $f(\underline{x}_0)$ is defined.
+\item $\underline{x}_0$ is a limit point of $D$.
+\item $\lim_{\underline{x} \to \underline{x}_0}f(x) = f(\underline{x}_0)$.
+\end{enumerate}
+\end{defn}
+
+\begin{remark}
+\begin{enumerate}
+\item As a matter of convenience, $f$ is alway continuous at isolated points.
+\item If $f$ is continuous at every point of a set $S$, then $f$ is said to be continuous on $S$.
+\end{enumerate}
+\end{remark}
+
+\begin{thm}
+Let $D$ be the set of points common to the domains of $f_1$ and $f_2$, let $\underline{x}_0$ be in $D$ and be a limit point of $D$. If $f_1$ and $f_2$ are continuous at $\underline{x}_0$, so are $f_1 + f_2$, $f_1f_2$. If $f_2(\underline{x}_0) \neq 0$, then $\frac{f_1}{f_2}$ is also continuous.
+\end{thm}
+
+\begin{thm}
+Let $g$ be a function of a single variable with domain $S$ on the real axis and let $f$ be a real valued function with domain $D$ in $\mathbb{R}^n$. Assume $f$ is continuous at $\underline{x}_0$ such that $f(\underline{x}_0) = t_0$ is interior point of $S$. Assume also $g$ is continuous at $t_0$, then $g \circ f(\underline{x}) = g(f(\underline{x}))$ is continuous at $\underline{x}_0$.
+\end{thm}
+\end{section}
+
+\begin{section}{Directional Derivatives}
+\begin{defn}
+Let $f$ be a real-valued function defined on $D \subseteq \mathbb{R}^n$, $\underline{x}_0$ an interior point of $D$ and $\underline{u}$ a unit vector in $\mathbb{R}^n$, then the directional derivative of $f$ at $\underline{x}_0$ in the direction of $\underline{u}$ is defined by $\frac{\delta f}{\delta \underline{u}} - \lim_{t \to 0}\frac{f(\underline{x}_0 + t \underline{u}) - f(\underline{x}_0)}{t}$.
+\end{defn}
+\begin{remark}
+We have another view about the directional derivatives. Let $g(t) = f(\underline{x}_0 + t \underline{u})$, then $g(0) = f(\underline{x}_0)$. So $\frac{\delta f}{\delta \underline{u}}(\underline{x}_0) = \lim_{t \to 0}\frac{g(t) - g(0)}{t}$.
+
+The directional derivative represnets the rate of the change of $f$ at the point $\underline{x}_0$ in the direction of $\underline{u}$. 
+\end{remark}
+
+\begin{eg} Let $f(x,y) = x^2 + y^2 + xy$ and $\underline{u} = (\frac{1}{\sqrt{2}},-\frac{1}{\sqrt{2}})$. Find $\frac{\delta{f}}{\delta{\underline{u}}}$.
+
+Let $g(t) = f(\underline{x} + t \underline{u})$ where $\underline{x} = (x,y)$. Then $g(t) = f(x+\frac{t}{\sqrt{2}}, y - \frac{t}{\sqrt{2}}) = (x+\frac{t}{\sqrt{2}})^2 +  (y - \frac{t}{\sqrt{2}})^2 + (x+\frac{t}{\sqrt{2}})(y - \frac{t}{\sqrt{2}})$
+
+Thus, $\frac{\delta{f}}{\delta{\underline{u}}} = \lim_{t \to 0}\frac{g(t) - g(0)}{t} = g'(0) = \frac{\sqrt{2}}{2}x - \frac{\sqrt{2}}{2}y + t$. When $t = 0$, we have $g'(0) = \frac{\sqrt{2}}{2}x - \frac{\sqrt{2}}{2}y$
+\end{eg}
+\end{section}
+
+\begin{section}{Partial Derivatives}
+\begin{defn}
+In $\mathbb{R}^n$, the basis vectors are $\underline{e}_1$, $\underline{e}_2$, $\underline{e}_3$, $\cdots$, $\underline{e}_n$. The partial derivatives of $f$ in the direction of $\underline{e}_i$ is defined by $\frac{df}{d\underline{e}_i} = \frac{\delta f}{\delta \underline{e}_i} = \lim_{h_i \to 0}\frac{f(\underline{x} + h_i\underline{e}_i) - f(\underline{x})}{h_i}$.
+\end{defn}
+\end{section}
+
+\end{document}

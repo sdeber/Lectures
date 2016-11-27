@@ -1,0 +1,3 @@
+--assignment error
+int r=3;
+3=r;

@@ -1,0 +1,7 @@
+p t 
+p ~t 
+~p q s 
+~q r 
+~r ~p 
+~s r 
+

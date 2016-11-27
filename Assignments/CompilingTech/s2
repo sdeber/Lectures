@@ -1,0 +1,8 @@
+int a=5,b,c=4;
+double d=3.5,e=1.2;
+for b=5 to (5*2)
+{
+println("hello"+" world");
+println (a*b/(d-e*c)+b/c-2-5-a);
+println(a-b-c-2*(3+1));
+}
