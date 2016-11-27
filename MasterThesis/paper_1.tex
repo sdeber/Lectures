@@ -1,0 +1,81 @@
+\documentclass[12pt,oneside,english]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[latin9]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{setspace}
+\onehalfspacing
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+\numberwithin{equation}{section} %% Comment out for sequentially-numbered
+\numberwithin{figure}{section} %% Comment out for sequentially-numbered
+\theoremstyle{plain}
+
+
+\newtheorem{thm}{Theorem}
+\theoremstyle{plain}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{eg}[thm]{Example}
+\newtheorem{corollary}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\DeclareMathOperator{\intersect}{\bigcap}
+\DeclareMathOperator{\union}{\bigcup}
+\DeclareMathOperator{\LP}{\mathbb{L}}
+% \pagenumbering{alph}
+\setcounter{secnumdepth}{4}
+\makeatother
+\setcounter{tocdepth}{2}
+
+\usepackage{babel}
+
+
+\begin{document}
+\thispagestyle{empty}
+\begin{thm}\label{thm:1}
+  Let $X$ be a compact LOTS, $A \subseteq X$ a convex subset of $X$ which is bounded above and if $a \in A$, then for all $x < a$ we have $x \in A$. Then the supremum of $A$ exists in $X$.
+\end{thm}
+\begin{proof}
+  If $A = \phi$, then $\sup{\{A\}} = x_l$ where $x_l$ is the left end point of $X$. 
+  If $A$ has a maximal element $a_r$, then $\sup{\{A\}} = a_r$. Otherwise, let $B \subseteq X$ be the subset containing all upper bounds of $A$. Clearly, if $B$ has no minimal element, then $(A,B)$ forms a gap for $X$, contradicting $X$ is compact. 
+\end{proof}
+
+\begin{corollary}\label{thm:2}
+   Let $X$ be a compact LOTS, $A \subseteq X$ a subset of $X$ which is bounded above,then the supremum of $A$ exists in $X$.
+\end{corollary}
+
+\begin{corollary}\label{thm:3}
+   Let $X$ be a LOTS, $A \subseteq X$ a subset of $X$ which is bounded above, then the supremum of $A$ exists in $X^+$.
+\end{corollary}
+
+\begin{thm}\label{thm:4}
+  Let $X_{\alpha}$ be LOTS for all $\alpha < \mu$ where $\mu$ is an ordinal number greater than 1, $X = \LP_{\alpha < \mu}X_{\alpha}$ the lexicographic product. Let $A \subseteq X$ be a convex subset of $X$ which is bounded above and if $a \in A$, then for all $x < a$ we have $x \in A$. Then the supremum of $A$ exists in $\LP_{\alpha < \mu}X_{\alpha}^+$.
+\end{thm}
+\begin{proof}
+  Define $A_0 = \{x_0 \in X_0 \; | \; a = (a_{\alpha})_{\alpha < \mu} \in A \text{ such that } x_0 = a_0\}$, then clearly, $A_0$ is bounded above in $X_0$. Therefore $\sup{A_0}$ exists in $X_0^+$.  If $\sup{\{A_0\}} \notin A_0$, then the point $s = (s_{\alpha})_{\alpha < \mu} \in \LP_{\alpha < \mu}X_{\alpha}^+$ is the supremum of $A$ in $\LP_{\alpha < \mu}X_{\alpha}^+$ where $s_0 = \sup{\{A_0\}}$, $s_{\alpha}$ is the left end point of $X_{\alpha}^+$ for all $\alpha > 0$.
+  If for all $\alpha < \alpha' < \mu$ we have $\sup{A_{\alpha}} \in A_{\alpha}$, we define $A_{\alpha'} = \{x_{\alpha'} \; | \; \exists a = (a_{\alpha})_{\alpha < \mu} \in A \text{ such that } a_{\alpha} = \sup{\{A_{\alpha}\}} \text{ for } \alpha < \alpha' \text{ and } a_{\alpha'} = x_{\alpha'} \}$.
+
+Let $\alpha_0$ be the first ordinal such that $\sup{\{A_{\alpha_0}\}} \notin A_{\alpha_0}$, then $\sup{\{A\}} = (s_{\alpha})_{\alpha < \mu}$ where $s_{\alpha} = \sup{\{A_{\alpha}\}}$ for $\alpha \leq \alpha_0$ and $s_{\alpha}$ is the left end point of $X_{\alpha}^+$ for $\alpha_0 < \alpha < \mu$. 
+\end{proof}
+
+\begin{remark}
+By using similar proof, we can show that for $B \subseteq \LP_{\alpha < \mu}X_{\alpha}$ which is bounded below, its infimum also exists in $\LP_{\alpha < \mu}X_{\alpha}^+$.
+\end{remark}
+
+\begin{thm}
+  Let $X_{\alpha}$ be LOTS for all $\alpha < \mu$, where $\mu$ is an ordinal number greater than 1, $X =  \LP_{\alpha < \mu} X_{\alpha}$ be the lexicographic product.
+Let $(A,B)$ be a gap in $X$. Then there exists $c  = (c_{\alpha})_{\alpha < \mu} \in \LP_{\alpha < \mu}X_{\alpha}^+$ with $A = \,]\leftarrow,c[ \, \cap X$, $B = \, ]c,\rightarrow[ \, \cap X$ such that $c_{\alpha_{0}} \in X_{\alpha_0}^+ \backslash X_{\alpha_{0}}$ for some $\alpha_0 < \mu$ and $c_{\alpha}  \in X_{\alpha}$ for $\alpha \neq \alpha_{0}$.
+\end{thm}
+\begin{proof}
+  %Define $A^+ = \{x \in \LP_{\alpha < \mu}X_{\alpha}^+ \;|\; \exists a \in A \text{ such that } x <'a \}$ and $B^+ = \{x \in \LP_{\alpha < \mu}X_{\alpha}^+ \;|\; \exists b \in B \text{ such that } b <'x \}$. Then
+  By Theorem \ref{thm:4}, $\sup{\{A\}} = (c_{\alpha})_{\alpha < \mu}$ exists in $\LP_{\alpha < \mu}X_{\alpha}^+$. Since $(A,B)$ is a gap in $X$, we have $\sup{\{A\}} \in (\LP_{\alpha < \mu}X_{\alpha}^+) \backslash X$, which implies that there exists a smallest ordinal $\alpha_0 < \mu$ such that $c_{\alpha_0} \in X_{\alpha}^+ \backslash X_{\alpha}$ and for all $\alpha < \alpha_0$, $c_{\alpha} \in X_{\alpha}$. Then it is simple that  $A = \, ]\leftarrow, \sup{\{A\}}[ \, \cap X$ and  $B = \, ]\sup{\{A\}}, \rightarrow[ \, \cap X$
+\end{proof}
+
+%Similarly, we can show that if $B \subseteq X$ is bounded below, then its infimum exists in $\LP_{\alpha < \mu}X_{\alpha}^+$ and $\inf{\{B\}} = (b_{\alpha})_{\alpha < \mu}$ where $b_{\alpha \leq \alpha_0} = \inf{\{B_{\alpha}\}}$ with $\alpha_0 < \mu$ being the first ordinal such that $\inf{\{B_{\alpha_0}\}} \in B_{\alpha_0}$ and for $\alpha_0 < \alpha < \mu$, $b_{\alpha}$ is the right end point of $X_{\alpha}^+$.
+
+%(I am still working on the detailed proof of the following sentence, but it should be true).
+
+%Moreover, if $(A,B)$ is a gap for $X$, let $\sup{\{A\}} = (s_{\alpha})_{\alpha < \mu}$ and $\inf{\{B\}} = (i_{\alpha})_{\alpha < \mu}$, then we can conclude that for $\alpha \leq \alpha_0$, $s_{\alpha} = i_{\alpha}$. Hence the subset $C$ of $\LP_{\alpha < \mu}X_{\alpha}^+$ is closed where $C = \{ c \;|\; A < c < B\} = [\sup{\{A\}}, \inf{\{B\}}]$. 
+\end{document}

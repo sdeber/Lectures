@@ -1,0 +1,58 @@
+\documentclass[12pt,oneside,english]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[latin9]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{setspace}
+\onehalfspacing
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+\numberwithin{equation}{section} %% Comment out for sequentially-numbered
+\numberwithin{figure}{section} %% Comment out for sequentially-numbered
+\theoremstyle{plain}
+
+
+\newtheorem{thm}{Theorem}[section]
+\theoremstyle{plain}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{eg}[thm]{Example}
+\newtheorem{corollary}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\DeclareMathOperator{\intersect}{\bigcap}
+\DeclareMathOperator{\union}{\bigcup}
+\DeclareMathOperator{\LP}{\mathbb{L}}
+% \pagenumbering{alph}
+\setcounter{secnumdepth}{4}
+\makeatother
+\setcounter{tocdepth}{2}
+
+\usepackage{babel}
+
+
+\begin{document}
+\thispagestyle{empty}
+\begin{thm}
+  Let $X$ be a compact LOTS, $A \subseteq X$ a convex subset of $X$ which is bounded above and if $a \in A$, then for all $x < a$ we have $x \in A$. Then the supremum of $A$ exists in $X$.
+\end{thm}
+\begin{proof}
+  If $A = \phi$, then $\sup{A} = x_l$ where $x_l$ is the left end point of $X$. 
+  If $A$ has a maximal element $a_r$, then $\sup{A} = a_r$. Otherwise, let $B \subset$ be the subset containing all upper bounds of $A$. Clearly, if $B$ has no minimal element, then $(A,B)$ forms a gap for $X$, contradicting $X$ is compact. 
+\end{proof}
+
+\begin{corollary}
+   Let $X$ be a LOTS, $A \subseteq X$ a convex subset of $X$ which is bounded above and if $a \in A$, then for all $x < a$ we have $x \in A$. Then the supremum of $A$ exists in $X^+$.
+\end{corollary}
+
+\begin{thm}
+  Let $X_{\alpha}$ be LOTS for all $\alpha < \mu$ where $\mu$ is an ordinal number greater than 2, $X = \LP_{\alpha < \mu}X_{\alpha}$ the lexicographic product. Let $A \subseteq X$ a convex subset of $X$ which is bounded above and if $a \in A$, then for all $x < a$ we have $x \in A$. Then the supremum of $A$ exists in $\LP_{\alpha < \mu}X_{\alpha}^+$.
+\end{thm}
+\begin{proof}
+  Define $A_0 = \{x_0 \in X_0 \; | \; a = (a_{\alpha})_{\alpha < \mu} \in A \text{ such that } x_0 = a_0\}$, then clearly, $A_0$ is bounded above in $X_0$. Then $\sup{A_0}$ exists in $X_0^+$.  If $\sup{A_0} \in X_0^+ \backslash X$, then the point $s = (s_{\alpha})_{\alpha < \mu} \in \LP_{\alpha < \mu}X_{\alpha}^+$ is the supremum of $A$ in $\LP_{\alpha < \mu}X_{\alpha}^+$ where $s_0 = \sup{A_0}$, $s_{\alpha}$ is the left end point of $X_{\alpha}^+$ for all $\alpha > 0$.
+  In general, if for all $\alpha < \alpha'$ we have $\sup{A_{\alpha}} \in A_{\alpha}$, we define $A_{\alpha'} = \{x_{\alpha'} \; | \; \exists a = (a_{\alpha})_{\alpha < \mu} \in A \text{ such that } a_{\alpha} = \sup{A_{\alpha}} \text{ for } \alpha < \alpha' \text{ and } a_{\alpha'} = x_{\alpha'} \}$.
+
+Let $\alpha_0$ be the first ordinal such that $\sup{A_{\alpha_0}} \in X_{\alpha_0}^+ \backslash X$, then $\sup{A} = (s_{\alpha})_{\alpha < \mu}$ where $s_{\alpha} = \sup{A_{\alpha}}$ for $\alpha \leq \alpha_0$ and $s_{\alpha}$ is the left end point of $X_{\alpha}^+$ for $\alpha_0 < \alpha < \mu$. 
+\end{proof}
+\end{document}
